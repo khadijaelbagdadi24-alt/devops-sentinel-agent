@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 
 const BACKEND_URL = "http://localhost:8000";
-const TARGET_APP_URL = "http://localhost:8001";
+const TARGET_APP_URL = "http://localhost:8005";
 
 export default function App() {
   const [logs, setLogs] = useState("Loading logs...");
