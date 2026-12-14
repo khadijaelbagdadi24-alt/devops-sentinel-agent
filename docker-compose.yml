@@ -1,0 +1,22 @@
+services:
+  target-app:
+    build: ./target-app
+    ports:
+      - "8005:8005"
+    volumes:
+      - ./target-app:/app
+    restart: always
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./target-app:/target-app
+    depends_on:
+      - target-app
+    restart: always
